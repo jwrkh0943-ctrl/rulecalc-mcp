@@ -1,0 +1,538 @@
+{
+  "datasetId": "global-tax-rules-2026",
+  "version": "1.0.0",
+  "asOf": "2026-12-06",
+  "license": "MIT",
+  "maintainer": "rulecalc.io",
+  "description": "Country-level 2026/2027 tax, payroll and compliance constants as implemented by the free calculators at https://rulecalc.io. Every entry carries the authority it follows and the calculator page that implements it.",
+  "disclaimer": "Informational data, not tax, legal or payroll advice. Rates change; verify against the linked authority before relying on a value.",
+  "rules": [
+    {
+      "id": "au-payday-super-2026",
+      "country": "AU",
+      "jurisdiction": "Australia (federal)",
+      "topic": "payroll",
+      "title": "Payday Super: super guarantee paid with every pay cycle",
+      "effectiveFrom": "2026-07-01",
+      "values": {
+        "superGuaranteeRatePct": 12,
+        "paymentDeadlineBusinessDays": 7,
+        "latePaymentCharge": "super guarantee charge (SGC) + GIC + administrative uplift up to 60%"
+      },
+      "authority": "Australian Taxation Office (ATO), Payday Super",
+      "calculator": "https://rulecalc.io/au-calc/payday-super-calculator.html"
+    },
+    {
+      "id": "ae-small-business-relief-2026",
+      "country": "AE",
+      "jurisdiction": "United Arab Emirates (federal)",
+      "topic": "corporate-tax",
+      "title": "Small Business Relief: 0% on revenue up to AED 3 million",
+      "effectiveFrom": "2023-06-01",
+      "values": {
+        "revenueThresholdAed": 3000000,
+        "sbrRatePct": 0,
+        "standardCorporateRatePct": 9,
+        "reliefAvailableUntilTaxPeriodEnding": "2029-12-31"
+      },
+      "authority": "UAE Federal Tax Authority, Corporate Tax Law (Small Business Relief), extended to tax periods ending on or before 31 December 2029",
+      "calculator": "https://rulecalc.io/ae-calc/small-business-relief-calculator.html"
+    },
+    {
+      "id": "us-estimated-tax-safe-harbor-2026",
+      "country": "US",
+      "jurisdiction": "United States (federal)",
+      "topic": "income-tax",
+      "title": "Form 1040-ES quarterly estimates and safe-harbor thresholds",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "safeHarborCurrentYearPct": 90,
+        "safeHarborPriorYearPct": 100,
+        "safeHarborPriorYearHighIncomePct": 110,
+        "highIncomeAgiThresholdUsd": 150000,
+        "filingStatusHighIncomeThresholdUsd": 75000,
+        "dueDates": ["2026-04-15", "2026-06-15", "2026-09-15", "2027-01-15"]
+      },
+      "authority": "IRS, IRC §6654 and Form 1040-ES (safe harbor: 90% of current-year tax or 100% of prior-year tax, 110% when prior-year AGI exceeds $150,000 / $75,000 MFS)",
+      "calculator": "https://rulecalc.io/b2b-calc/quarterly-estimated-tax-calculator.html"
+    },
+    {
+      "id": "us-overtime-by-state-2026",
+      "country": "US",
+      "jurisdiction": "United States (state rules for CA, NY, TX, FL, IL, WA)",
+      "topic": "payroll",
+      "title": "2026 overtime rules and exempt salary thresholds by state",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "federalWeeklyThresholdHours": 40,
+        "california": {"dailyOvertimeHours": 8, "dailyDoubleTimeHours": 12, "seventhConsecutiveDayPremiumFromHour": 1},
+        "exemptSalaryWeeklyUsd": {"CA": 1352, "NY": 1275, "WA": 1541.70, "federal": 684},
+        "minimumWageUsd": {"CA": 16.90, "WA": 17.13, "TX": 7.25, "FL": 15.00, "IL": 15.00}
+      },
+      "authority": "US DOL FLSA 29 U.S.C. §207; California Labor Code §510 and DIR wage orders; NY, WA, IL state labor agencies",
+      "calculator": "https://rulecalc.io/b2b-calc/us-overtime-pay-calculator.html"
+    },
+    {
+      "id": "us-s-corp-reasonable-salary-2026",
+      "country": "US",
+      "jurisdiction": "United States (federal)",
+      "topic": "business-tax",
+      "title": "S-corp election: payroll tax on reasonable salary only, plus §199A",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "socialSecurityWageBaseUsd": 184500,
+        "socialSecurityRatePct": 12.4,
+        "medicareRatePct": 2.9,
+        "additionalMedicareThresholdUsd": {"single": 200000, "marriedJoint": 250000},
+        "section199A": "qualified business income deduction applies to the distributive share, not the W-2 wages"
+      },
+      "authority": "IRS, Self-Employment Contributions Act and IRC §199A; 2026 Social Security wage base as published by the SSA",
+      "calculator": "https://rulecalc.io/b2b-calc/s-corp-tax-savings-calculator.html"
+    },
+    {
+      "id": "uk-mtd-income-tax-start-dates",
+      "country": "GB",
+      "jurisdiction": "United Kingdom",
+      "topic": "filing",
+      "title": "Making Tax Digital for Income Tax: staged start dates by qualifying income",
+      "effectiveFrom": "2026-04-06",
+      "values": {
+        "stages": [
+          {"startDate": "2026-04-06", "qualifyingIncomeOverGbp": 50000},
+          {"startDate": "2027-04-06", "qualifyingIncomeOverGbp": 30000},
+          {"startDate": "2028-04-06", "qualifyingIncomeOverGbp": 20000}
+        ],
+        "quarterlyUpdatesPerYear": 4,
+        "finalDeclarationDeadline": "31 January after the tax year"
+      },
+      "authority": "HM Revenue & Customs (HMRC), Making Tax Digital for Income Tax",
+      "calculator": "https://rulecalc.io/b2b-calc/uk-mtd-2027-checker.html"
+    },
+    {
+      "id": "uk-dividend-and-cgt-2026-27",
+      "country": "GB",
+      "jurisdiction": "United Kingdom",
+      "topic": "income-tax",
+      "title": "2026/27 dividend tax and capital gains tax for owner-managers",
+      "effectiveFrom": "2026-04-06",
+      "values": {
+        "dividendAllowanceGbp": 500,
+        "dividendRatesPct": {"basic": 10.75, "higher": 35.75, "additional": 39.35},
+        "cgtRatesPct": {"basic": 18, "higher": 24},
+        "cgtAnnualExemptAmountGbp": 3000,
+        "stocksAndSharesIsaAllowanceGbp": 20000
+      },
+      "authority": "HM Revenue & Customs (HMRC), dividend tax rates and Capital Gains Tax rates for 2026/27",
+      "calculator": "https://rulecalc.io/b2b-calc/uk-dividend-cgt-tax-calculator.html"
+    },
+    {
+      "id": "jp-freelance-withholding-2026",
+      "country": "JP",
+      "jurisdiction": "Japan (national)",
+      "topic": "income-tax",
+      "title": "Withholding on freelance and side-job fees, and consumption tax timing under the invoice system",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "withholdingRatePct": 10.21,
+        "withholdingRateOverThresholdPct": 20.42,
+        "withholdingThresholdJpy": 1000000,
+        "consumptionTaxStandardPct": 10,
+        "consumptionTaxReducedPct": 8,
+        "invoiceSpecialMeasuresPct": {"twoTenths": 20, "threeTenths": 30}
+      },
+      "authority": "National Tax Agency (NTA) Japan: 所得税法第204条 withholding (10.21% including reconstruction surtax; 20.42% above ¥1,000,000 per payment) and the qualified invoice system transitional measures",
+      "calculator": "https://rulecalc.io/jp-calc/freelance-tax-invoice-calculator.html"
+    },
+    {
+      "id": "de-kleinunternehmer-2025",
+      "country": "DE",
+      "jurisdiction": "Germany (federal)",
+      "topic": "vat",
+      "title": "Kleinunternehmerregelung thresholds under §19 UStG (2025 wording onwards)",
+      "effectiveFrom": "2025-01-01",
+      "values": {
+        "priorYearTurnoverLimitEur": 25000,
+        "currentYearTurnoverLimitEur": 100000,
+        "standardVatPct": 19,
+        "reducedVatPct": 7
+      },
+      "authority": "§19 UStG as amended by the Wachstumschancengesetz (limits €25,000 previous year / €100,000 current year)",
+      "calculator": "https://rulecalc.io/de-rechner/kleinunternehmer-rechner.html"
+    },
+    {
+      "id": "de-minijob-2026",
+      "country": "DE",
+      "jurisdiction": "Germany (federal)",
+      "topic": "payroll",
+      "title": "Minijob earnings limit and Übergangsbereich for 2026",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "minijobMonthlyLimitEur": 603,
+        "statutoryMinimumWageEur": 13.90,
+        "transitionalBandFromEur": 603.01,
+        "transitionalBandToEur": 2000,
+        "employerContributionPct": {"commercial": 31.17, "privateHousehold": 14.62}
+      },
+      "authority": "Sozialgesetzbuch §8 SGB IV (Minijob) and §20 Abs. 2a SGB IV; Mindestlohn 2026 of €13.90",
+      "calculator": "https://rulecalc.io/de-rechner/minijob-603-rechner.html"
+    },
+    {
+      "id": "fr-micro-entrepreneur-2026",
+      "country": "FR",
+      "jurisdiction": "France",
+      "topic": "social-contributions",
+      "title": "URSSAF contribution rates for micro-entrepreneurs in 2026",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "contributionRatesPct": {"saleOfGoods": 12.3, "servicesBic": 21.2, "liberalServicesBnc": 23.2, "regulatedProfessionsCipav": 25.6},
+        "cfpIncluded": true,
+        "acreFirstYearReductionPct": 50
+      },
+      "authority": "URSSAF, micro-entrepreneur contribution rates 2026",
+      "calculator": "https://rulecalc.io/fr-calc/calculateur-auto-entrepreneur.html"
+    },
+    {
+      "id": "it-forfettario-2027",
+      "country": "IT",
+      "jurisdiction": "Italy",
+      "topic": "income-tax",
+      "title": "Regime forfettario 2027 thresholds and substitute tax",
+      "effectiveFrom": "2027-01-01",
+      "values": {
+        "taxThresholdEur": 100000,
+        "vatThresholdEur": 85000,
+        "exitThresholdEur": 115000,
+        "substituteTaxPct": 15,
+        "startupSubstituteTaxPct": 5
+      },
+      "authority": "Agenzia delle Entrate, regime forfettario (Legge di Bilancio thresholds for 2027)",
+      "calculator": "https://rulecalc.io/it-calc/"
+    },
+    {
+      "id": "ro-micro-enterprise-2026",
+      "country": "RO",
+      "jurisdiction": "Romania",
+      "topic": "corporate-tax",
+      "title": "Micro-enterprise tax: single 1% rate and the lowered ceiling",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "microRatePct": 1,
+        "abolishedRatePct": 3,
+        "turnoverCeilingEur": 100000,
+        "turnoverCeilingRon": 509850,
+        "profitTaxRatePct": 16,
+        "efacturaB2cDeadlineWorkingDays": 5
+      },
+      "authority": "ANAF Romania, micro-enterprise income tax rules and e-Factura (B2C) reporting",
+      "calculator": "https://rulecalc.io/ro-calc/"
+    },
+    {
+      "id": "cz-pausal-tax-2027",
+      "country": "CZ",
+      "jurisdiction": "Czech Republic",
+      "topic": "income-tax",
+      "title": "Paušální daň bands and expense lump sums",
+      "effectiveFrom": "2027-01-01",
+      "values": {
+        "monthlyPausalCzk": {"band1": 9661, "band2": 16745, "band3": 27139},
+        "expenseLumpSumPct": [80, 60, 40],
+        "taxpayerCreditCzk": 30840
+      },
+      "authority": "Finanční správa / Zákon o daních z příjmů, paušální daň 2027",
+      "calculator": "https://rulecalc.io/cz-calc/"
+    },
+    {
+      "id": "sg-cpf-2026",
+      "country": "SG",
+      "jurisdiction": "Singapore",
+      "topic": "payroll",
+      "title": "CPF wage ceiling and rates for 2026",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "ordinaryWageCeilingSgd": 8000,
+        "ageBand55to65IncreasePercentagePoints": 1.5
+      },
+      "authority": "Central Provident Fund Board (CPFB), CPF contribution changes from 1 January 2026",
+      "calculator": "https://rulecalc.io/sg-calc/"
+    },
+    {
+      "id": "nz-kiwisaver-2026",
+      "country": "NZ",
+      "jurisdiction": "New Zealand",
+      "topic": "pension",
+      "title": "KiwiSaver default and employer contribution steps",
+      "effectiveFrom": "2026-04-01",
+      "values": {
+        "employeeDefaultRatePct": 3.5,
+        "employerMatchRatePct": 3.5,
+        "nextStepDate": "2028-04-01",
+        "nextStepRatePct": 4
+      },
+      "authority": "Inland Revenue (IR) New Zealand, KiwiSaver contribution rate changes",
+      "calculator": "https://rulecalc.io/nz-calc/"
+    },
+    {
+      "id": "ie-auto-enrolment-2026",
+      "country": "IE",
+      "jurisdiction": "Ireland",
+      "topic": "pension",
+      "title": "MyFutureFund auto-enrolment contributions from launch",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "employeeRatePct": 1.5,
+        "employerRatePct": 1.5,
+        "stateTopUpRatePct": 0.5,
+        "accessAge": 66
+      },
+      "authority": "Department of Social Protection, Ireland — Automatic Enrolment Retirement Savings Scheme (MyFutureFund)",
+      "calculator": "https://rulecalc.io/ie-calc/"
+    },
+    {
+      "id": "se-isk-2027",
+      "country": "SE",
+      "jurisdiction": "Sweden",
+      "topic": "investment-tax",
+      "title": "ISK schablon tax rate and the tax-free allowance",
+      "effectiveFrom": "2027-01-01",
+      "values": {
+        "iskTaxRatePct2026": 1.065,
+        "iskTaxRatePct2027": 1.164,
+        "taxFreeAllowanceSek": 300000
+      },
+      "authority": "Skatteverket, ISK schablonintäkt and the tax-free allowance for 2026–2027",
+      "calculator": "https://rulecalc.io/se-calc/"
+    },
+    {
+      "id": "dk-three-tier-income-tax-2026",
+      "country": "DK",
+      "jurisdiction": "Denmark",
+      "topic": "income-tax",
+      "title": "Denmark's three-tier state income tax from 2026",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "mellemskat": {"ratePct": 7.5, "thresholdDkk": 641200},
+        "topskat": {"ratePct": 7.5, "thresholdDkk": 777900},
+        "topTopskat": {"ratePct": 5, "thresholdDkk": 2592700}
+      },
+      "authority": "Skattestyrelsen, Danish income tax reform effective 2026",
+      "calculator": "https://rulecalc.io/dk-calc/"
+    },
+    {
+      "id": "my-einvoice-exemption-2026",
+      "country": "MY",
+      "jurisdiction": "Malaysia",
+      "topic": "e-invoicing",
+      "title": "MyInvois exemption ceiling and penalty exposure",
+      "effectiveFrom": "2026-09-01",
+      "values": {
+        "turnoverExemptionRm": 3000000,
+        "penaltyPerInvoiceRm": {"min": 200, "max": 20000}
+      },
+      "authority": "Inland Revenue Board of Malaysia (LHDN), e-Invoice (MyInvois) implementation timeline",
+      "calculator": "https://rulecalc.io/my-calc/"
+    },
+    {
+      "id": "br-cbs-ibs-2027",
+      "country": "BR",
+      "jurisdiction": "Brazil",
+      "topic": "indirect-tax",
+      "title": "PIS/Cofins replaced by CBS and IBS from 2027",
+      "effectiveFrom": "2027-01-01",
+      "values": {
+        "cbsRatePct": 11.2,
+        "ibsRatePct": 0.1,
+        "pisCofinsExtinguished": true,
+        "sectorReductionPct": [30, 60, 0]
+      },
+      "authority": "Receita Federal, tax reform (EC 132/2023) transition: CBS 11.2% and IBS 0.1% from 1 January 2027",
+      "calculator": "https://rulecalc.io/br-calc/"
+    },
+    {
+      "id": "be-capital-gains-2026",
+      "country": "BE",
+      "jurisdiction": "Belgium",
+      "topic": "capital-gains",
+      "title": "Belgian 10% capital gains tax and the transition valuation",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "ratePct": 10,
+        "exemptionPerPersonEur": 10000,
+        "referenceValuationDate": "2025-12-31"
+      },
+      "authority": "FOD Financiën / SPF Finances, solidarity contribution on financial assets",
+      "calculator": "https://rulecalc.io/be-calc/"
+    },
+    {
+      "id": "pl-ksef-2026",
+      "country": "PL",
+      "jurisdiction": "Poland",
+      "topic": "e-invoicing",
+      "title": "KSeF 2.0 obligation and the consumer-invoice limit",
+      "effectiveFrom": "2026-02-01",
+      "values": {
+        "consumerInvoiceLimitPln": 10000,
+        "penaltyArticle": "art. 106ni ustawy o VAT"
+      },
+      "authority": "Krajowa Administracja Skarbowa (KAS), KSeF 2.0",
+      "calculator": "https://rulecalc.io/pl-ksef/"
+    },
+    {
+      "id": "ph-stock-transaction-tax-2026",
+      "country": "PH",
+      "jurisdiction": "Philippines",
+      "topic": "securities",
+      "title": "Stock transaction tax cut from 0.6% to 0.1%",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "stockTransactionTaxPct": 0.1,
+        "previousRatePct": 0.6,
+        "vatOnFeesPct": 12
+      },
+      "authority": "Bureau of Internal Revenue / PSE, Capital Markets Efficiency Promotion Act (CMEPA)",
+      "calculator": "https://rulecalc.io/ph-calc/"
+    },
+    {
+      "id": "at-overtime-2026",
+      "country": "AT",
+      "jurisdiction": "Austria",
+      "topic": "payroll",
+      "title": "Tax-free overtime and holiday-work allowances",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "overtimeHoursPerMonth": 15,
+        "overtimeAmountEur": 170,
+        "holidayWorkAmountEur": 400,
+        "aktivpensionFrom": "2027-01-01",
+        "aktivpensionFreibeitragEur": 1250
+      },
+      "authority": "Bundesministerium für Finanzen (BMF), Lohnsteuer-Tarif 2026",
+      "calculator": "https://rulecalc.io/at-calc/"
+    },
+    {
+      "id": "pt-irs-jovem-2026",
+      "country": "PT",
+      "jurisdiction": "Portugal",
+      "topic": "income-tax",
+      "title": "IRS Jovem exemption schedule and cap",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "exemptionPctByYear": {"1": 100, "2-4": 75, "5-7": 50, "8-10": 25},
+        "capIasMultiple": 55,
+        "capEur": 29542.15
+      },
+      "authority": "Autoridade Tributária e Aduaneira (AT), IRS Jovem",
+      "calculator": "https://rulecalc.io/pt-calc/"
+    },
+    {
+      "id": "in-income-tax-act-2025",
+      "country": "IN",
+      "jurisdiction": "India (federal)",
+      "topic": "income-tax",
+      "title": "Income-tax Act, 2025 — new regime for tax year 2026-27",
+      "effectiveFrom": "2026-04-01",
+      "values": {
+        "standardDeductionInr": 75000,
+        "section87aRebateInr": 60000,
+        "cessPct": 4,
+        "oldRegimeDeductions": {"80C": true, "80D": true, "hra": true, "homeLoanInterest": true}
+      },
+      "authority": "Income-tax Department of India, Income-tax Act, 2025 (tax year 2026-27)",
+      "calculator": "https://rulecalc.io/in-calc/"
+    },
+    {
+      "id": "tw-nhi-2026",
+      "country": "TW",
+      "jurisdiction": "Taiwan",
+      "topic": "health-insurance",
+      "title": "NHI insured-amount levels and the 4× bonus threshold",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "insuredAmountLevels": 58,
+        "insuredAmountMinTwd": 29500,
+        "insuredAmountMaxTwd": 313000,
+        "bonusSupplementaryPremiumMultiple": 4
+      },
+      "authority": "National Health Insurance Administration (NHIA), Taiwan",
+      "calculator": "https://rulecalc.io/tw-calc/nhi-4x-threshold.html"
+    },
+    {
+      "id": "id-marketplace-fees-2026-12",
+      "country": "ID",
+      "jurisdiction": "Indonesia",
+      "topic": "marketplace-fees",
+      "title": "Shopee seller deductions and UMKM final income tax",
+      "effectiveFrom": "2026-12-01",
+      "values": {
+        "orderProcessingFeeIdr": 1250,
+        "pph22FinalRatePct": 0.5,
+        "freeShippingProgram": "Gratis Ongkir XTRA (December 2026 tariff)"
+      },
+      "authority": "Direktorat Jenderal Pajak (DJP) PP 55/2022 final 0.5% UMKM tax; Shopee Indonesia seller fee schedule",
+      "calculator": "https://rulecalc.io/id-calc/kalkulator-shopee.html"
+    },
+    {
+      "id": "etsy-fees-2026",
+      "country": "GLOBAL",
+      "jurisdiction": "Etsy marketplace",
+      "topic": "marketplace-fees",
+      "title": "Etsy seller fee stack for 2026",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "transactionFeePct": 6.5,
+        "paymentProcessingPct": 3,
+        "paymentProcessingFixedUsd": 0.25,
+        "listingFeeUsd": 0.20,
+        "offsiteAdsPct": {"under10kUsd": 15, "over10kUsd": 12}
+      },
+      "authority": "Etsy Seller Handbook, Fees & Payments Policy",
+      "calculator": "https://rulecalc.io/microcalc/etsy-fee-calculator.html"
+    },
+    {
+      "id": "ca-fhsa-hbp-2026",
+      "country": "CA",
+      "jurisdiction": "Canada (federal)",
+      "topic": "savings",
+      "title": "FHSA and Home Buyers' Plan limits for a 2026 purchase",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "fhsaAnnualLimitCad": 8000,
+        "fhsaLifetimeLimitCad": 40000,
+        "fhsaCarryForwardMaxCad": 8000,
+        "hbpLimitCad": 60000,
+        "hbpRepaymentYears": 15,
+        "rrspLimitCad": 33810
+      },
+      "authority": "Canada Revenue Agency (CRA), FHSA and Home Buyers' Plan, 2026 RRSP dollar limit",
+      "calculator": "https://rulecalc.io/b2b-calc/fhsa-vs-rrsp-hbp-calculator.html"
+    },
+    {
+      "id": "es-autonomo-2026",
+      "country": "ES",
+      "jurisdiction": "Spain",
+      "topic": "social-security",
+      "title": "Autónomo contribution by real earnings (15 tramos)",
+      "effectiveFrom": "2026-01-01",
+      "values": {
+        "brackets": 15,
+        "genericExpenseDeductionPct": 7,
+        "flatRateMonthlyEur": 80
+      },
+      "authority": "Tesorería General de la Seguridad Social (TGSS), sistema de cotización por ingresos reales",
+      "calculator": "https://rulecalc.io/es-calc/autonomo-cuota-real-2026.html"
+    },
+    {
+      "id": "nl-wet-dba-2027",
+      "country": "NL",
+      "jurisdiction": "Netherlands",
+      "topic": "labour",
+      "title": "Wet DBA enforcement and the low-hourly-rate presumption",
+      "effectiveFrom": "2027-01-01",
+      "values": {
+        "assessmentQuestions": 12,
+        "criteria": ["gezag (authority)", "eigen rekening en risico (own account and risk)", "inbedding (embedding)"]
+      },
+      "authority": "Belastingdienst, Wet deregulering beoordeling arbeidsrelaties (Wet DBA)",
+      "calculator": "https://rulecalc.io/nl-calc/"
+    }
+  ]
+}
