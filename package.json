@@ -1,0 +1,51 @@
+{
+  "name": "rulecalc-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for 2026 country tax, payroll and compliance rules (28 countries + global platform fees) with legal authority and rulecalc.io calculator links.",
+  "mcpName": "io.github.jwrkh0943-ctrl/rulecalc-mcp",
+  "type": "module",
+  "bin": {
+    "rulecalc-mcp": "server/index.js"
+  },
+  "main": "server/index.js",
+  "files": [
+    "server",
+    "data",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node test/mcp-test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "tax",
+    "tax-calculator",
+    "payroll",
+    "compliance",
+    "vat",
+    "e-invoicing",
+    "marketplace-fees",
+    "freelancer",
+    "rulecalc"
+  ],
+  "author": {
+    "name": "rulecalc.io",
+    "url": "https://rulecalc.io"
+  },
+  "license": "MIT",
+  "homepage": "https://rulecalc.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jwrkh0943-ctrl/rulecalc-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jwrkh0943-ctrl/rulecalc-mcp/issues"
+  }
+}

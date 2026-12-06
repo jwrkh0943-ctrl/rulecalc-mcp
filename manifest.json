@@ -1,0 +1,40 @@
+{
+  "manifest_version": "0.2",
+  "name": "rulecalc-mcp",
+  "display_name": "RuleCalc — 2026 Global Tax & Compliance Rules",
+  "version": "1.0.0",
+  "description": "2026 tax, payroll and compliance rules for 28 countries plus global marketplace fees, each with its legal authority and a rulecalc.io calculator link. Read-only, offline, no API key.",
+  "long_description": "An MCP server that gives AI agents the actual 2026 constants instead of guesses: US 1099 quarterly safe harbors, Etsy's fee stack, Australia's Payday Super, Germany's Minijob limit, and 29 more country-level rules. Every response carries the article of law (authority) and the calculator URL that implements it. The dataset ships inside the bundle, so nothing leaves the machine.",
+  "author": {
+    "name": "rulecalc.io",
+    "url": "https://rulecalc.io"
+  },
+  "homepage": "https://rulecalc.io",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jwrkh0943-ctrl/rulecalc-mcp"
+  },
+  "license": "MIT",
+  "keywords": ["mcp", "model-context-protocol", "tax", "payroll", "compliance", "calculator"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {}
+    }
+  },
+  "tools": [
+    { "name": "list_supported_rules", "description": "List all 33 supported 2026 rules, filtered by country or topic" },
+    { "name": "get_tax_rule", "description": "Look up one rule by id, country, topic or keyword, with its legal authority and calculator link" },
+    { "name": "calculate_us_quarterly_estimate", "description": "US quarterly estimated tax under the IRC §6654 safe harbor, with 2026 due dates" },
+    { "name": "calculate_etsy_fees", "description": "Etsy 2026 fee stack and net proceeds for an order" },
+    { "name": "calculate_au_payday_super", "description": "Australia Payday Super contribution per pay cycle at 12%" },
+    { "name": "calculate_de_minijob", "description": "Germany 2026 Minijob limit, Übergangsbereich and employer contribution" }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=18" }
+  }
+}
