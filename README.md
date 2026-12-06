@@ -117,7 +117,7 @@ Example exchange:
 | 🇷🇴 RO | <https://rulecalc.io/ro-calc/> | micro-enterprise 1% |
 | 🇩🇰 DK | <https://rulecalc.io/dk-calc/> | three-tier income tax |
 | 🇸🇪 SE | <https://rulecalc.io/se-calc/> | ISK schablon tax |
-| 🇨🇭 CH | <https://rulecalc.io/de-rechner/> | (calculator hub in German line) |
+| 🇨🇭 CH | <https://rulecalc.io/de-rechner/> | Säule 3a (via the German-language hub) |
 | 🇮🇪 IE | <https://rulecalc.io/ie-calc/> | MyFutureFund auto-enrolment |
 | 🇵🇱 PL | <https://rulecalc.io/pl-ksef/> | KSeF 2.0 |
 | 🇦🇺 AU | <https://rulecalc.io/au-calc/> | Payday Super |
@@ -138,6 +138,12 @@ Example exchange:
 | 🇪🇺 EU | <https://rulecalc.io/eu-trade-calc/> | CBAM, EUDR |
 
 Every rule's `calculator` field points at the exact page that implements it; all links were verified HTTP 200 on 2026-12-07.
+
+## Listed in
+
+- **Official MCP Registry** — `io.github.jwrkh0943-ctrl/rulecalc-mcp` (mcpb package, v1.0.0)
+- **GitHub MCP Registry** and VS Code `@mcp` search read from the official registry, so the server is reachable there too.
+- **Agent skills version of the same rules**: [`rulecalc-skills`](https://github.com/jwrkh0943-ctrl/rulecalc-skills) (`npx skills add jwrkh0943-ctrl/rulecalc-skills`), listed on [skills.sh](https://www.skills.sh/jwrkh0943-ctrl/rulecalc-skills).
 
 ## Data
 
